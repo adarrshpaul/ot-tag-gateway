@@ -1,0 +1,27 @@
+{
+  "description": "Expected verdicts for fixtures/conformance/plant_capture.jsonl against ot-tag-gateway",
+  "note": "NBIRTH emits tags in this implementation (2 metrics on line 1). Other tools may treat NBIRTH as metadata-only and produce decoded_ok=1.",
+  "decoded_ok": 3,
+  "rejected": 5,
+  "expected_by_reason": {
+    "ndata_before_birth": 1,
+    "missing_metadata": 1,
+    "stale_status": 0,
+    "bad_quality": 1,
+    "dropped_cmd": 1,
+    "dropped_action": 1,
+    "invalid_timestamp": 0,
+    "missing_timestamp": 0,
+    "missing_device_id": 0,
+    "empty_senml_array": 0
+  },
+  "per_line": [
+    {"line": 1, "verdict": "accept", "tags_emitted": 2, "reason": null, "note": "NBIRTH opens session, emits vibration_rms + surface_temp"},
+    {"line": 2, "verdict": "accept", "tags_emitted": 1, "reason": null, "note": "NDATA from born node, good quality"},
+    {"line": 3, "verdict": "reject", "tags_emitted": 0, "reason": "ndata_before_birth", "note": "GhostRadio99 never sent NBIRTH"},
+    {"line": 4, "verdict": "reject", "tags_emitted": 0, "reason": "dropped_action", "note": "opcua/json/action/ is a write topic"},
+    {"line": 5, "verdict": "reject", "tags_emitted": 0, "reason": "missing_metadata", "note": "FlowMeter21 has no registered metadata"},
+    {"line": 6, "verdict": "reject", "tags_emitted": 0, "reason": "bad_quality", "note": "is_stale: true on born node"},
+    {"line": 7, "verdict": "reject", "tags_emitted": 0, "reason": "dropped_cmd", "note": "NCMD is a command topic"}
+  ]
+}

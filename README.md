@@ -118,5 +118,21 @@ Protocol: sparkplug-b
 
 ---
 
+## 🧪 Conformance Pack
+
+A vendor-neutral 7-line JSONL capture that any Sparkplug / OPC UA tool can replay.
+Same dump, same reasons. See [`FIXTURE-PACK.md`](FIXTURE-PACK.md) for the format, the eight
+stable reason codes, and the rules for other tools.
+
+```bash
+PYTHONPATH=src python3 -m otgw.cli replay-jsonl \
+  fixtures/conformance/plant_capture.jsonl \
+  --out eval/conformance_run.json
+```
+
+Expected: `decoded_ok: 3 | rejected: 5` — frozen in [`eval/plant_expected.json`](eval/plant_expected.json).
+
+---
+
 ## 📜 License
 MIT License. Built for deterministic, fail-closed industrial IoT telemetry normalization.

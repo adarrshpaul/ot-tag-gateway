@@ -1,0 +1,7 @@
+{"topic": "spBv1.0/Plant1/NBIRTH/EdgeNode01", "payload": {"timestamp": 1788147000000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 2.84, "properties": {"engUnit": "mm/s"}}, {"name": "Surface_Temp", "datatype": "Float", "value": 64.2, "properties": {"engUnit": "degC"}}]}, "ts": "2026-08-31T03:30:00Z"}
+{"topic": "spBv1.0/Plant1/NDATA/EdgeNode01", "payload": {"timestamp": 1788147010000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 3.12, "properties": {"engUnit": "mm/s"}}]}, "ts": "2026-08-31T03:30:10Z"}
+{"topic": "spBv1.0/Plant1/NDATA/GhostRadio99", "payload": {"timestamp": 1788147020000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 9.99}]}, "ts": "2026-08-31T03:30:20Z"}
+{"topic": "opcua/json/action/Valve01", "payload": {"Action": "ResetTotalizer", "Value": 0.0}, "ts": "2026-08-31T03:30:30Z"}
+{"topic": "opcua/json/data/FlowMeter21", "payload": {"PublisherId": "FlowMeter21", "Messages": [{"SourceTimestamp": "2026-08-31T03:30:40Z", "StatusCode": 0, "Payload": {"MassFlow": 12.4}}]}, "ts": "2026-08-31T03:30:40Z"}
+{"topic": "spBv1.0/Plant1/NDATA/EdgeNode01", "payload": {"timestamp": 1788147050000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 0.0, "is_stale": true}]}, "ts": "2026-08-31T03:30:50Z"}
+{"topic": "spBv1.0/Plant1/NCMD/EdgeNode01", "payload": {"timestamp": 1788147060000, "metrics": [{"name": "Reboot", "datatype": "Boolean", "value": true}]}, "ts": "2026-08-31T03:31:00Z"}
