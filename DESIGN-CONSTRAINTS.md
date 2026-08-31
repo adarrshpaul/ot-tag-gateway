@@ -64,15 +64,6 @@ OPC UA / Sparkplug / CoAP
 - Time: wall clock + source timestamp stored separately if they disagree.  
 - Secrets: no default passwords, no `snap7` extra, no public broker without TLS in anything labeled “prod example.”
 
-## Demo script (what you show in an interview)
-
-1. Replay fixtures: good OPC UA, Sparkplug `NBIRTH`→`NDATA`, CoAP SenML.  
-2. Show three rejects: `NDATA` first, bad quality, missing `ts`.  
-3. Say: “PLCBench: a write is not physical impact. This repo cannot write.”  
-4. Stop. Do not live-prompt a model against a simulated coil.
-
 ## Out of scope (on purpose)
 
 Siemens TIA download, S7comm clients, safety PLC logic, training an anomaly model on SWaT, “agentic foundry,” Omniverse.
-
-When those show up in a README draft, delete them. The constraint file wins.
