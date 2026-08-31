@@ -8,44 +8,63 @@ This repo: replay MQTT dumps → Tag JSON or a named reject.
 14 accepted / 15 rejected on fixtures/.
 
 git clone https://github.com/adarrshpaul/ot-tag-gateway
-PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
+cd ot-tag-gateway
+pip install -e .
+otgw replay fixtures/ --out eval/last_run.json
 ./scripts/demo.sh
 ```
 
-[![Protocols](https://img.shields.io/badge/Protocols-OPC%20UA%20%7C%20Sparkplug%20B%20%7C%20CoAP-blue.svg)](#)
+[![Protocols](https://img.shields.io/badge/Protocols-Sparkplug%20B%20%7C%20OPC%20UA%20PubSub%20JSON%20%7C%20CoAP-blue.svg)](#)
 [![Validation](https://img.shields.io/badge/Gate-Fail--Closed%20Quality%20Gate-green.svg)](#)
-[![Tests](https://img.shields.io/badge/Tests-Passing-brightgreen.svg)](#)
+[![Tests](https://img.shields.io/badge/Tests-65%20(64%20pass%20·%201%20skip)-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 
 ---
 
-## 🎯 Why This Exists (The SITRANS MS200 Wireless Story)
+## 🎯 The Pain
 
-On plant sensor hops (e.g. Siemens SITRANS MS200 wireless vibration nodes over BLE / Private 5G), radio reconnection gaps can publish Sparkplug `NDATA` payloads before an `NBIRTH` certificate is registered. When glue scripts blindly forward these un-birthed frames, historians store the last value as live, masking real machine faults.
+After a wireless reconnect (BLE / Private 5G / sleepy node hop), MQTT can
+look alive when the device has not identified itself. We drop that sample
+and say why.
 
-See the complete 4-phase wireless reconnect lifecycle fixture: [`fixtures/plant/sitrans_ms200_reconnect.jsonl`](fixtures/plant/sitrans_ms200_reconnect.jsonl).
+Typical cases on a Siemens SITRANS MS200 or similar wireless vibration node:
 
-**Our Approach**: A 100% deterministic normalizer with **zero LLMs and zero writes to the controller**. Protocol decoders parse the wire; the schema gate rejects bad quality bits, malformed timestamps, and out-of-order Sparkplug sessions.
+- Radio comes back → publishes **data before birth** → last mm/s looks current
+- Publisher is **down / bad quality** and IT still stores the number
+- A **command** sits on the same broker as telemetry
+
+That hurts historians and alarms, not the PLC scan. The skid can be fine
+while the time-series store is wrong. Twins and "AI on OT data" then
+train on ghosts.
+
+See the 4-phase wireless reconnect fixture:
+[`fixtures/plant/sitrans_ms200_reconnect.jsonl`](fixtures/plant/sitrans_ms200_reconnect.jsonl).
+
+**Approach:** Deterministic normalizer. Zero LLMs. Zero writes to the
+controller. Protocol decoders parse the wire; the schema gate rejects bad
+quality bits, malformed timestamps, and out-of-order Sparkplug sessions.
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-OPC UA TCP  ──────┐
-Sparkplug B ──────┼─► Deterministic Decoders ─► CanonicalTag ─► Schema & Quality Gate ─► NDJSON / Telemetry Stream
-CoAP SenML  ──────┘                                                    │
-                                                                 [FAIL / REJECT]
-                                                                       │
-                                                                       ▼
-                                                          Drop & Log Rejection Reason
+OPC UA PubSub JSON ───┐
+Sparkplug B MQTT ─────┼─► Decoders ─► CanonicalTag ─► Quality Gate ─► NDJSON stream
+CoAP SenML ───────────┘                                    │
+                                                     [FAIL / REJECT]
+                                                           │
+                                                           ▼
+                                              Drop & Log Named Reason
 ```
+
+**Live MQTT subscribe is a stub.** The allowlist (`NBIRTH/#`, `NDATA/#`,
+`NDEATH/#`, `opcua/json/data/#`) and the topic filter are tested, but no
+`paho-mqtt` client is wired. The tool runs on dumps, not on your broker.
 
 ---
 
-## 📋 Canonical Tag Specification
-
-Every field telemetry reading is normalized to this frozen contract:
+## 📋 Canonical Tag
 
 ```json
 {
@@ -56,83 +75,84 @@ Every field telemetry reading is normalized to this frozen contract:
   "ts": "2026-08-31T03:30:00Z",
   "quality": "good",
   "source": {
-    "proto": "opcua",
-    "node": "ns=2;s=FT21.MassFlow",
-    "status_code": "0x0"
+    "proto": "opcua-pubsub-mqtt",
+    "topic": "opcua/json/data/FlowMeter21",
+    "publisher_id": "FlowMeter21"
   }
 }
 ```
 
 ---
 
-## 🛡️ Deterministic Rejection Rules
+## 🛡️ Rejection Rules
 
-| Violation Category | Protocol Condition | Gateway Behavior |
-| :--- | :--- | :--- |
-| **Bad Quality Bit** | OPC UA StatusCode `0x80000000` (Bad) or Sparkplug `is_stale: true` | **DROPPED** (Filtered from clean stream) |
-| **Un-Birthed Session** | Sparkplug B `NDATA` received prior to active `NBIRTH` | **REJECTED** (`Session Error: NDATA before NBIRTH`) |
-| **Malformed Timestamp** | Non-ISO-8601 string or invalid UTC offset | **DROPPED** (`Invalid timestamp format`) |
-| **Missing Identity** | Empty or whitespace-only `device_id` / `metric` | **DROPPED** (`Missing device_id`) |
+| Violation | Protocol Condition | Behaviour |
+|---|---|---|
+| **Un-Birthed Session** | Sparkplug `NDATA` before active `NBIRTH` | **REJECT** `ndata_before_birth` |
+| **Bad Quality** | OPC UA `StatusCode & 0x80000000` or Sparkplug `is_stale` | **REJECT** `bad_quality` |
+| **Command Topic** | `NCMD` / `DCMD` | **DROP** `dropped_cmd` |
+| **Action Topic** | `opcua/json/action/…` | **DROP** `dropped_action` |
+| **Missing Metadata** | OPC UA data before metadata registration | **REJECT** `missing_metadata` |
+| **Stale Status** | Publisher offline / shutdown | **REJECT** `stale_status` |
+| **Bad Timestamp** | Missing or non-ISO-8601 | **DROP** |
+| **Missing Identity** | Empty `device_id` or `metric` | **DROP** |
+
 ---
 
 ## 🔒 Constraints
 
-OT + AI rules (CISA/ASD principles, Aug 2026 S7 advisory, PLCBench): see [DESIGN-CONSTRAINTS.md](DESIGN-CONSTRAINTS.md).  
+See [DESIGN-CONSTRAINTS.md](DESIGN-CONSTRAINTS.md).
 **This process decodes and validates tags. It does not write to a PLC.**
 
 ---
 
-## ⚡ 10-Second Quickstart
+## ⚡ Quickstart
 
-### 1. Clone and Run the Test Suite (46 Tests Passing)
+### 1. Install and run tests (65 tests: 64 pass, 1 skipped without live broker)
 ```bash
 git clone https://github.com/adarrshpaul/ot-tag-gateway.git
 cd ot-tag-gateway
-PYTHONPATH=. python3 -m unittest discover -s tests -p "test_*.py"
+pip install -e .
+PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-### 2. Run Fixture Replay & Generate Telemetry Logs
+### 2. Replay fixtures
 ```bash
-PYTHONPATH=src python3 -m otgw.cli replay fixtures/ \
+otgw replay fixtures/ \
   --out eval/last_run.json \
   --tags-out out/tags.jsonl \
   --rejects-out out/rejects.jsonl
 ```
 
-### 3. Run the 3-Minute Interview Demo Walkthrough
+### 3. Replay a plant JSONL capture
+```bash
+otgw replay-jsonl fixtures/conformance/plant_capture.jsonl \
+  --out eval/conformance_run.json
+```
+
+### 4. Demo walkthrough
 ```bash
 ./scripts/demo.sh
 ```
 
-### 4. Query the Operator Explanation Layer
+### 5. Explain a reject reason
 ```bash
-PYTHONPATH=src python3 -m otgw.cli explain ndata_before_birth
-```
-*Output:*
-```text
-Reason:   ndata_before_birth
-Summary:  Sparkplug NDATA received before active NBIRTH session.
-Action:   Sensor/radio reconnected without publishing a birth certificate. Do not forward this sample to historian until NBIRTH arrives.
-Protocol: sparkplug-b
+otgw explain ndata_before_birth
 ```
 
 ---
 
 ## 🧪 Conformance Pack
 
-A vendor-neutral 7-line JSONL capture that any Sparkplug / OPC UA tool can replay.
-Same dump, same reasons. See [`FIXTURE-PACK.md`](FIXTURE-PACK.md) for the format, the eight
-stable reason codes, and the rules for other tools.
+A vendor-neutral 7-line JSONL capture that any Sparkplug / OPC UA tool can
+replay. Same dump, same reasons. See [`FIXTURE-PACK.md`](FIXTURE-PACK.md)
+for the format, the eight stable reason codes, and the rules for other tools.
 
-```bash
-PYTHONPATH=src python3 -m otgw.cli replay-jsonl \
-  fixtures/conformance/plant_capture.jsonl \
-  --out eval/conformance_run.json
-```
-
-Expected: `decoded_ok: 3 | rejected: 5` — frozen in [`eval/plant_expected.json`](eval/plant_expected.json).
+Expected: `decoded_ok: 3 | rejected: 5` — frozen in
+[`eval/plant_expected.json`](eval/plant_expected.json).
 
 ---
 
 ## 📜 License
-MIT License. Built for deterministic, fail-closed industrial IoT telemetry normalization.
+
+[MIT](LICENSE). Free checker for industrial MQTT dumps. Does not run your plant.

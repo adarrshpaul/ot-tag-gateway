@@ -1,0 +1,30 @@
+{
+  "decoded_ok": 3,
+  "rejected": 5,
+  "by_reason": {
+    "ndata_before_birth": 1,
+    "missing_metadata": 1,
+    "stale_status": 0,
+    "bad_quality": 1,
+    "dropped_cmd": 1,
+    "dropped_action": 1,
+    "invalid_timestamp": 0,
+    "missing_timestamp": 0,
+    "missing_device_id": 0,
+    "empty_senml_array": 0
+  },
+  "by_proto": {
+    "sparkplug-b": {
+      "ok": 3,
+      "reject": 3
+    },
+    "opcua-pubsub-mqtt": {
+      "ok": 0,
+      "reject": 2
+    },
+    "coap-senml": {
+      "ok": 0,
+      "reject": 0
+    }
+  }
+}

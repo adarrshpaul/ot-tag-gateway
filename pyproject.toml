@@ -4,12 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ot-tag-gateway"
-version = "0.1.0"
-description = "Deterministic Multi-Protocol OT Telemetry Gateway (OPC UA, Sparkplug B, CoAP SenML)"
+version = "0.2.0"
+description = "Free checker for Sparkplug / OPC UA MQTT dumps. Drops un-birthed and bad-quality samples. Does not run your plant."
 authors = [{ name = "Adarrsh Paul" }]
 readme = "README.md"
 requires-python = ">=3.9"
+license = { text = "MIT" }
 dependencies = []
 
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [project.scripts]
-ot-tag-gateway = "ot_tag_gateway.cli:main"
+otgw = "otgw.cli:main"

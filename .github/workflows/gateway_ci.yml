@@ -17,26 +17,24 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Set up Python ${{ matrix.python-version }}
-      uses: setup-python@v5
+      uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
 
-    - name: Install Dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -e .
+    - name: Install
+      run: pip install -e .
 
-    - name: Run Test Battery (34 unit tests)
-      run: |
-        PYTHONPATH=. python -m unittest discover -s tests -p "test_*.py"
+    - name: Run test suite (65 tests, 1 skipped without live broker)
+      run: PYTHONPATH=src python -m unittest discover -s tests -p "test_*.py"
 
-    - name: Run Fixture Replay & Verify last_run.json
+    - name: Replay fixtures and verify eval output
       run: |
-        PYTHONPATH=src python -m otgw.cli replay fixtures/ --out eval/last_run.json --tags-out out/tags.jsonl --rejects-out out/rejects.jsonl
+        otgw replay fixtures/ --out eval/last_run.json --tags-out out/tags.jsonl --rejects-out out/rejects.jsonl
         test -f eval/last_run.json
         test -f out/tags.jsonl
         test -f out/rejects.jsonl
 
-    - name: Run 7-Day SDE-2 DSA Suite
+    - name: Replay conformance pack
       run: |
-        ./scripts/run_all_dsa.py
+        otgw replay-jsonl fixtures/conformance/plant_capture.jsonl --out eval/conformance_run.json
+        test -f eval/conformance_run.json
