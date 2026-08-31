@@ -1,0 +1,42 @@
+name: OT Tag Gateway CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -e .
+
+    - name: Run Test Battery (34 unit tests)
+      run: |
+        PYTHONPATH=. python -m unittest discover -s tests -p "test_*.py"
+
+    - name: Run Fixture Replay & Verify last_run.json
+      run: |
+        PYTHONPATH=src python -m otgw.cli replay fixtures/ --out eval/last_run.json --tags-out out/tags.jsonl --rejects-out out/rejects.jsonl
+        test -f eval/last_run.json
+        test -f out/tags.jsonl
+        test -f out/rejects.jsonl
+
+    - name: Run 7-Day SDE-2 DSA Suite
+      run: |
+        ./scripts/run_all_dsa.py
