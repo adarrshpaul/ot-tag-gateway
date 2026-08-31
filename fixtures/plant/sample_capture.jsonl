@@ -1,0 +1,5 @@
+{"topic": "spBv1.0/FactoryA/NBIRTH/Line1_EdgeNode", "payload": {"timestamp": 1788147000000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 2.84, "properties": {"engUnit": "mm/s"}}]}, "ts": "2026-08-31T03:30:00Z"}
+{"topic": "spBv1.0/FactoryA/NDATA/Line1_EdgeNode", "payload": {"timestamp": 1788147010000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 3.12, "properties": {"engUnit": "mm/s"}}]}, "ts": "2026-08-31T03:30:10Z"}
+{"topic": "spBv1.0/FactoryA/NDATA/GhostNode99", "payload": {"timestamp": 1788147020000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 9.99}]}, "ts": "2026-08-31T03:30:20Z"}
+{"topic": "opcua/json/action/flowmeter21", "payload": {"Action": "ResetTotalizer", "Value": 0.0}, "ts": "2026-08-31T03:30:30Z"}
+{"topic": "spBv1.0/FactoryA/NDATA/Line1_EdgeNode", "payload": {"timestamp": 1788147040000, "metrics": [{"name": "Vibration_RMS", "datatype": "Float", "value": 0.0, "is_stale": true}]}, "ts": "2026-08-31T03:30:40Z"}

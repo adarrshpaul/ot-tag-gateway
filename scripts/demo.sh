@@ -33,5 +33,13 @@ cat eval/last_run.json
 
 echo ""
 echo "========================================================================"
+echo "► [5] Generating Operator Handover Digest (out/digest.md):"
+PYTHONPATH=src python3 -m otgw.cli digest \
+  --rejects out/rejects.jsonl --eval eval/last_run.json --out out/digest.md
+echo "---- digest ----"
+cat out/digest.md
+
+echo ""
+echo "========================================================================"
 echo "🎉 DEMO COMPLETE: Fail closed on un-birthed data and bad quality."
 echo "========================================================================"
