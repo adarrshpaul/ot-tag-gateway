@@ -1,0 +1,5 @@
+{"topic": "opcua/json/metadata/ExperionDCS", "payload": {"PublisherId": "ExperionDCS", "DataSetMetaData": {"Name": "ProcessLine1", "Fields": [{"Name": "ReactorTemp", "Unit": "degC"}, {"Name": "ValveState", "Unit": "bool"}]}}, "ts": "2026-08-31T03:30:00Z"}
+{"topic": "opcua/json/data/ExperionDCS", "payload": {"PublisherId": "ExperionDCS", "Messages": [{"SourceTimestamp": "2026-08-31T03:30:01Z", "StatusCode": 0, "Payload": {"ReactorTemp": 145.2, "ValveState": 1}}]}, "ts": "2026-08-31T03:30:01Z"}
+{"topic": "opcua/json/action/ExperionDCS", "payload": {"Action": "OverrideValve", "Value": 0}, "ts": "2026-08-31T03:30:02Z"}
+{"topic": "opcua/json/status/ExperionDCS", "payload": {"PublisherId": "ExperionDCS", "Status": "Error"}, "ts": "2026-08-31T03:30:05Z"}
+{"topic": "opcua/json/data/ExperionDCS", "payload": {"PublisherId": "ExperionDCS", "Messages": [{"SourceTimestamp": "2026-08-31T03:30:06Z", "StatusCode": 0, "Payload": {"ReactorTemp": 145.1}}]}, "ts": "2026-08-31T03:30:06Z"}

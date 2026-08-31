@@ -1,0 +1,5 @@
+{"topic": "spBv1.0/Rexnord/NBIRTH/PerceptivGW", "payload": {"timestamp": 1788146900000, "metrics": [{"name": "Gateway_Status", "datatype": "String", "value": "Online"}]}, "ts": "2026-08-31T03:29:00Z"}
+{"topic": "spBv1.0/Rexnord/DBIRTH/PerceptivGW/Motor44", "payload": {"timestamp": 1788147000000, "metrics": [{"name": "Vibration_Z_RMS", "datatype": "Float", "value": 0.42, "properties": {"engUnit": "in/s"}}]}, "ts": "2026-08-31T03:30:00Z"}
+{"topic": "spBv1.0/Rexnord/DDATA/PerceptivGW/Motor44", "payload": {"timestamp": 1788147010000, "metrics": [{"name": "Vibration_Z_RMS", "datatype": "Float", "value": 0.44}]}, "ts": "2026-08-31T03:30:10Z"}
+{"topic": "spBv1.0/Rexnord/DDATA/PerceptivGW/GhostSensor", "payload": {"timestamp": 1788147020000, "metrics": [{"name": "Vibration_Z_RMS", "datatype": "Float", "value": 1.99}]}, "ts": "2026-08-31T03:30:20Z"}
+{"topic": "spBv1.0/Rexnord/DCMD/PerceptivGW/Motor44", "payload": {"timestamp": 1788147030000, "metrics": [{"name": "ResetBaseline", "datatype": "Boolean", "value": true}]}, "ts": "2026-08-31T03:30:30Z"}
