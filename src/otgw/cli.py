@@ -24,7 +24,7 @@ from .decode.sparkplug import SparkplugDecoder
 from .decode.opcua_pubsub_mqtt import OpcUaPubSubDecoder
 from .decode.coap_senml import CoapSenmlDecoder
 from .explain import explain_reject, TAXONOMY
-from .digest import generate_digest
+from .digest import generate_digest, generate_html_digest
 from .sanitize import sanitize_file
 from .ingest.mqtt_sub import MqttTelemetrySubscriber, is_topic_allowed
 from .emit import TagEmitter, RejectEmitter
@@ -339,10 +339,11 @@ def main():
     explain_p.add_argument("reason", type=str, help="Rejection reason code (e.g. ndata_before_birth, dropped_action)")
 
     # digest
-    digest_p = subparsers.add_parser("digest", help="Generate Markdown handover digest")
+    digest_p = subparsers.add_parser("digest", help="Generate operator handover digest")
     digest_p.add_argument("--rejects", type=str, required=True, help="Input rejects.jsonl file")
     digest_p.add_argument("--eval", type=str, required=True, help="Input last_run.json eval summary")
-    digest_p.add_argument("--out", type=str, required=True, help="Output digest.md file")
+    digest_p.add_argument("--out", type=str, required=True, help="Output digest file path")
+    digest_p.add_argument("--html", action="store_true", help="Format output as HTML instead of Markdown")
 
     # replay
     replay_p = subparsers.add_parser("replay", help="Replay fixture files")
@@ -385,7 +386,10 @@ def main():
         n = sanitize_file(Path(args.file), Path(args.out))
         print(f"Sanitized {n} MQTT capture frames → {args.out}")
     elif args.subcommand == "digest":
-        content = generate_digest(Path(args.rejects), Path(args.eval), Path(args.out))
+        if args.html:
+            content = generate_html_digest(Path(args.rejects), Path(args.eval), Path(args.out))
+        else:
+            content = generate_digest(Path(args.rejects), Path(args.eval), Path(args.out))
         print(f"Operator digest generated at {args.out}")
     elif args.subcommand == "replay":
         run_replay(
