@@ -16,7 +16,7 @@ otgw replay fixtures/ --out eval/last_run.json
 
 [![Protocols](https://img.shields.io/badge/Protocols-Sparkplug%20B%20%7C%20OPC%20UA%20PubSub%20JSON%20%7C%20CoAP-blue.svg)](#)
 [![Validation](https://img.shields.io/badge/Gate-Fail--Closed%20Quality%20Gate-green.svg)](#)
-[![Tests](https://img.shields.io/badge/Tests-65%20(64%20pass%20·%201%20skip)-brightgreen.svg)](#)
+[![Tests](https://img.shields.io/badge/Tests-59%20(58%20pass%20·%201%20skip)-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 
 ---
@@ -120,7 +120,7 @@ You win when the historian is clean, and the enterprise vendor has to explain wh
 
 ## ⚡ Quickstart
 
-### 1. Install and run tests (65 tests: 64 pass, 1 skipped without live broker)
+### 1. Install and run tests (59 tests: 58 pass, 1 skipped without live broker)
 ```bash
 git clone https://github.com/adarrshpaul/ot-tag-gateway.git
 cd ot-tag-gateway
@@ -142,12 +142,17 @@ otgw replay-jsonl fixtures/conformance/plant_capture.jsonl \
   --out eval/conformance_run.json
 ```
 
-### 4. Demo walkthrough
+### 4. Sanitize a raw dump before sharing
+```bash
+otgw sanitize raw_factory_dump.jsonl --out sanitized_dump.jsonl
+```
+
+### 5. Demo walkthrough
 ```bash
 ./scripts/demo.sh
 ```
 
-### 5. Explain a reject reason
+### 6. Explain a reject reason
 ```bash
 otgw explain ndata_before_birth
 ```

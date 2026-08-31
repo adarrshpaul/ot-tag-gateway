@@ -25,10 +25,11 @@ from .decode.opcua_pubsub_mqtt import OpcUaPubSubDecoder
 from .decode.coap_senml import CoapSenmlDecoder
 from .explain import explain_reject, TAXONOMY
 from .digest import generate_digest
+from .sanitize import sanitize_file
 from .ingest.mqtt_sub import MqttTelemetrySubscriber, is_topic_allowed
 from .emit import TagEmitter, RejectEmitter
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 def _init_stats() -> Dict[str, Any]:
     return {
@@ -357,8 +358,13 @@ def main():
     jsonl_p.add_argument("--tags-out", type=str, default=None, help="Output path for valid Tag JSONL")
     jsonl_p.add_argument("--rejects-out", type=str, default=None, help="Output path for Reject JSONL")
 
+    # sanitize
+    san_p = subparsers.add_parser("sanitize", help="Sanitize raw MQTT JSONL dump (pseudonymize identities)")
+    san_p.add_argument("file", type=str, help="Raw input JSONL capture file")
+    san_p.add_argument("--out", type=str, required=True, help="Sanitized output JSONL file path")
+
     # subscribe
-    sub_p = subparsers.add_parser("subscribe", help="Live read-only MQTT subscription")
+    sub_p = subparsers.add_parser("subscribe", help="Live read-only MQTT subscription (stub)")
     sub_p.add_argument("--broker", type=str, default="mqtt://127.0.0.1:1883", help="Broker URL")
     sub_p.add_argument("--seconds", type=int, default=30, help="Listen duration in seconds")
 
@@ -375,6 +381,9 @@ def main():
         except KeyError as e:
             print(f"Error: {e}", file=sys.stderr)
             sys.exit(1)
+    elif args.subcommand == "sanitize":
+        n = sanitize_file(Path(args.file), Path(args.out))
+        print(f"Sanitized {n} MQTT capture frames → {args.out}")
     elif args.subcommand == "digest":
         content = generate_digest(Path(args.rejects), Path(args.eval), Path(args.out))
         print(f"Operator digest generated at {args.out}")
