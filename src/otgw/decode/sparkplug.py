@@ -86,6 +86,16 @@ class SparkplugDecoder:
                 return False, "ndata_before_birth", []
             if self.nodes[node_key]["state"] == "OFFLINE":
                 return False, "stale_status", []
+            
+            # Staleness heuristic: if NDATA arrives after a quiet gap without NBIRTH, 
+            # assume the TCP session dropped (sleepy node) and reject until rebirth.
+            # Default threshold: 300,000 ms (5 minutes)
+            if ts_raw and self.nodes[node_key].get("last_activity"):
+                elapsed = ts_raw - self.nodes[node_key]["last_activity"]
+                if elapsed > 300000:
+                    self.nodes[node_key]["state"] = "OFFLINE"
+                    return False, "stale_status", []
+
             if seq is not None and self.nodes[node_key].get("last_seq") is not None:
                 expected_seq = (self.nodes[node_key]["last_seq"] + 1) % 256
                 if seq != expected_seq:
@@ -146,7 +156,10 @@ class SparkplugDecoder:
             )
             tags.append(tag)
 
-        if seq is not None and node_key in self.nodes:
-            self.nodes[node_key]["last_seq"] = seq
+        if node_key in self.nodes:
+            if seq is not None:
+                self.nodes[node_key]["last_seq"] = seq
+            if ts_raw is not None:
+                self.nodes[node_key]["last_activity"] = ts_raw
 
         return True, None, tags

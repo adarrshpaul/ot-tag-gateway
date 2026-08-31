@@ -1,0 +1,6 @@
+{"topic": "spBv1.0/PlantA/NBIRTH/Edge01", "payload": {"timestamp": 1788155801584, "bdSeq": 1, "seq": 0, "metrics": [{"name": "VibrationRMS", "value": 2.8, "datatype": "Float", "properties": {"engUnit": "mm/s"}}]}, "ts": "2026-08-31T05:56:41.585304Z"}
+{"topic": "spBv1.0/PlantA/NDATA/Edge01", "payload": {"timestamp": 1788155801735, "seq": 1, "metrics": [{"name": "VibrationRMS", "value": 2.9}]}, "ts": "2026-08-31T05:56:41.735432Z"}
+{"topic": "spBv1.0/PlantA/NDATA/Edge01", "payload": {"timestamp": 1788156165387, "seq": 2, "metrics": [{"name": "VibrationRMS", "value": 2.9}]}, "ts": "2026-08-31T05:56:42.387584Z"}
+{"topic": "spBv1.0/PlantA/NCMD/Edge01", "payload": {"timestamp": 1788156165537, "metrics": [{"name": "Node Control/Reboot", "value": true}]}, "ts": "2026-08-31T05:56:42.537989Z"}
+{"topic": "spBv1.0/PlantA/NBIRTH/Edge01", "payload": {"timestamp": 1788156165688, "bdSeq": 2, "seq": 0, "metrics": [{"name": "VibrationRMS", "value": 3.1, "datatype": "Float", "properties": {"engUnit": "mm/s"}}]}, "ts": "2026-08-31T05:56:42.688338Z"}
+{"topic": "spBv1.0/PlantA/NDATA/Edge01", "payload": {"timestamp": 1788156165838, "seq": 1, "metrics": [{"name": "VibrationRMS", "value": 3.2}]}, "ts": "2026-08-31T05:56:42.838610Z"}

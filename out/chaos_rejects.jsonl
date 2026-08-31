@@ -1,0 +1,1 @@
+{"line": 4, "proto": "sparkplug-b", "topic": "spBv1.0/PlantA/NCMD/Edge01", "reason": "dropped_cmd", "payload": {"timestamp": 1788155802537, "metrics": [{"name": "Node Control/Reboot", "value": true}]}}
