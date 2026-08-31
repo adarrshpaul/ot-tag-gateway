@@ -78,46 +78,39 @@ OT + AI rules (CISA/ASD principles, Aug 2026 S7 advisory, PLCBench): see [DESIGN
 
 ## ⚡ 10-Second Quickstart
 
-### 1. Run the Multi-Protocol Fixture Ingestion
+### 1. Clone and Run the Test Suite (46 Tests Passing)
 ```bash
-# Ingest OPC UA, Sparkplug B, and CoAP SenML fixture payloads
-python3 -m ot_tag_gateway.cli run --fixture all
+git clone https://github.com/adarrshpaul/ot-tag-gateway.git
+cd ot-tag-gateway
+PYTHONPATH=. python3 -m unittest discover -s tests -p "test_*.py"
 ```
 
+### 2. Run Fixture Replay & Generate Telemetry Logs
+```bash
+PYTHONPATH=src python3 -m otgw.cli replay fixtures/ \
+  --out eval/last_run.json \
+  --tags-out out/tags.jsonl \
+  --rejects-out out/rejects.jsonl
+```
+
+### 3. Run the 3-Minute Interview Demo Walkthrough
+```bash
+./scripts/demo.sh
+```
+
+### 4. Query the Operator Explanation Layer
+```bash
+PYTHONPATH=src python3 -m otgw.cli explain ndata_before_birth
+```
 *Output:*
 ```text
-========================================================================
-🏭 OT TAG GATEWAY — DETERMINISTIC MULTI-PROTOCOL INGESTION RUNNER
-========================================================================
-
-► [1/3] Processing OPC UA TCP Fixtures...
-  ✓ Ingested Good OPC UA DataValue: Node: 'ns=2;s=FT21.MassFlow' -> 1 tag emitted
-  ⚠ Gate Dropped Bad Quality OPC UA DataValue: Node: 'ns=2;s=FT21.MassFlow' (StatusCode 0x80000000)
-
-► [2/3] Processing MQTT Sparkplug B Fixtures...
-  ✓ Session Established (NBIRTH): Topic: 'spBv1.0/FactoryA/NBIRTH/Line1_EdgeNode' -> 2 tags registered
-  ✓ Telemetry Ingested (NDATA): Topic: 'spBv1.0/FactoryA/NDATA/Line1_EdgeNode' -> 1 tags emitted
-  ✗ Gate REJECTED NDATA Before NBIRTH: Topic: 'spBv1.0/FactoryA/NDATA/Unregistered_Node_99' (Session missing)
-
-► [3/3] Processing CoAP SenML RFC 8428 Fixtures...
-  ✓ Unpacked SenML Record Array: 2 channel tags emitted
-
-------------------------------------------------------------------------
-📊 GATEWAY TELEMETRY SUMMARY:
-  • Raw Messages Ingested : 6
-  • Valid Tags Emitted    : 6
-  • Invalid Tags Dropped  : 2
-  • Quality Rejection Rate: 25.0%
-------------------------------------------------------------------------
+Reason:   ndata_before_birth
+Summary:  Sparkplug NDATA received before active NBIRTH session.
+Action:   Sensor/radio reconnected without publishing a birth certificate. Do not forward this sample to historian until NBIRTH arrives.
+Protocol: sparkplug-b
 ```
-
-### 2. Run Automated Test Suite
-```bash
-python3 -m unittest discover -s tests -p "test_*.py"
-```
-*Result: `Ran 12 tests in 0.001s — OK`*
 
 ---
 
 ## 📜 License
-MIT License. Built for deterministic, reliable industrial IoT telemetry normalization.
+MIT License. Built for deterministic, fail-closed industrial IoT telemetry normalization.
