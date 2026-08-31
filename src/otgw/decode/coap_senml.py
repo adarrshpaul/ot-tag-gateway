@@ -68,6 +68,7 @@ class CoapSenmlDecoder:
             rel_time = float(r.get("t", 0.0))
             resolved_epoch = (base_time + rel_time) if (base_time + rel_time) > 1000000000 else (now_epoch + rel_time)
             ts_iso = datetime.fromtimestamp(resolved_epoch, timezone.utc).isoformat().replace("+00:00", "Z")
+            gateway_ts_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
             # Determine device_id
             if "/" in full_metric:
@@ -81,7 +82,8 @@ class CoapSenmlDecoder:
                 metric=m_name.lower().replace("/", "_"),
                 value=val,
                 unit=unit,
-                ts=ts_iso,
+                source_ts=ts_iso,
+                gateway_ts=gateway_ts_iso,
                 quality="good",
                 source=Source(
                     proto="coap-senml",

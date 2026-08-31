@@ -29,7 +29,8 @@ class Tag:
     metric: str
     value: Union[float, int, bool, str]
     unit: Optional[str]
-    ts: str  # ISO-8601 UTC string
+    source_ts: str  # ISO-8601 UTC string from the edge node payload
+    gateway_ts: str # ISO-8601 UTC string of when the gateway processed it
     quality: QualityState
     source: Source
     seq: Optional[int] = None

@@ -14,6 +14,11 @@ TAXONOMY: Dict[str, Dict[str, str]] = {
         "action": "Sensor/radio reconnected without publishing a birth certificate. Do not forward this sample to historian until NBIRTH arrives.",
         "protocol": "sparkplug-b"
     },
+    "invalid_sequence": {
+        "summary": "Sparkplug sequence number reset or skipped.",
+        "action": "Session state compromised due to broken TCP connection or dropped frame. Reject until edge rebirths.",
+        "protocol": "sparkplug-b"
+    },
     "missing_metadata": {
         "summary": "OPC UA PubSub DataSetMessage received without prior DataSetMetaData.",
         "action": "Publisher omitted field metadata. Anonymous field mappings are rejected per Part 14 strict typing.",

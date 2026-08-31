@@ -30,7 +30,7 @@ class TestSparkplug(unittest.TestCase):
 
     def test_death_makes_node_stale(self):
         self.dec.decode_message("spBv1.0/G1/NBIRTH/E1", {"timestamp": 1788147000000, "metrics": [{"name": "M1", "value": 1.0}]})
-        self.dec.decode_message("spBv1.0/G1/NDEATH/E1", {})
+        self.dec.decode_message("spBv1.0/G1/NDEATH/E1", {"timestamp": 1788147010000})
         ok, err, tags = self.dec.decode_message("spBv1.0/G1/NDATA/E1", {"timestamp": 1788147030000, "metrics": [{"name": "M1", "value": 2.0}]})
         self.assertFalse(ok)
         self.assertEqual(err, "stale_status")

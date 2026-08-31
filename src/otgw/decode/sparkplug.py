@@ -48,10 +48,11 @@ class SparkplugDecoder:
         seq = payload.get("seq")
         ts_raw = payload.get("timestamp")
 
-        if ts_raw:
-            ts_iso = datetime.fromtimestamp(ts_raw / 1000.0, timezone.utc).isoformat().replace("+00:00", "Z")
-        else:
-            ts_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        if not ts_raw:
+            return False, "invalid_timestamp", []
+
+        ts_iso = datetime.fromtimestamp(ts_raw / 1000.0, timezone.utc).isoformat().replace("+00:00", "Z")
+        gateway_ts_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
         # 2. Session Management
         if msg_type == "NBIRTH":
@@ -62,7 +63,11 @@ class SparkplugDecoder:
                 "last_seq": seq
             }
         elif msg_type == "NDEATH":
+            bdSeq = payload.get("bdSeq")
             if node_key in self.nodes:
+                # Protect against delayed LWTs from previous sessions
+                if bdSeq is not None and self.nodes[node_key].get("bdSeq") != bdSeq:
+                    return True, None, [] # Ignore stale LWT
                 self.nodes[node_key]["state"] = "OFFLINE"
             for k in list(self.devices.keys()):
                 if k[0] == group and k[1] == edge:
@@ -86,31 +91,26 @@ class SparkplugDecoder:
                 return False, "ndata_before_birth", []
             if self.nodes[node_key]["state"] == "OFFLINE":
                 return False, "stale_status", []
-            
-            # Staleness heuristic: if NDATA arrives after a quiet gap without NBIRTH, 
-            # assume the TCP session dropped (sleepy node) and reject until rebirth.
-            # Default threshold: 300,000 ms (5 minutes)
-            if ts_raw and self.nodes[node_key].get("last_activity"):
-                elapsed = ts_raw - self.nodes[node_key]["last_activity"]
-                if elapsed > 300000:
-                    self.nodes[node_key]["state"] = "OFFLINE"
-                    return False, "stale_status", []
 
-            if seq is not None and self.nodes[node_key].get("last_seq") is not None:
+            if self.nodes[node_key].get("last_seq") is not None:
+                if seq is None:
+                    return False, "invalid_sequence", []
                 expected_seq = (self.nodes[node_key]["last_seq"] + 1) % 256
                 if seq != expected_seq:
                     self.nodes[node_key]["state"] = "OFFLINE"
-                    return False, "ndata_before_birth", []
+                    return False, "invalid_sequence", []
 
         elif msg_type == "DDATA":
             if dev_key not in self.devices or self.devices[dev_key]["state"] != "ONLINE":
                 return False, "ndata_before_birth", []
-            if seq is not None and self.nodes[node_key].get("last_seq") is not None:
+            if self.nodes[node_key].get("last_seq") is not None:
+                if seq is None:
+                    return False, "invalid_sequence", []
                 expected_seq = (self.nodes[node_key]["last_seq"] + 1) % 256
                 if seq != expected_seq:
                     self.nodes[node_key]["state"] = "OFFLINE"
                     self.devices[dev_key]["state"] = "OFFLINE"
-                    return False, "ndata_before_birth", []
+                    return False, "invalid_sequence", []
 
         # 3. Decode metrics to Tag objects
         target_dev_id = (device or edge).lower().replace("_", "-")
@@ -119,6 +119,10 @@ class SparkplugDecoder:
         for m in metrics:
             name = m.get("name")
             if not name:
+                continue
+
+            # Filter out MQTT inventory / internal Sparkplug state
+            if name == "bdSeq" or name.startswith("Node Control/"):
                 continue
 
             val = m.get("value")
@@ -144,7 +148,8 @@ class SparkplugDecoder:
                 metric=name.lower().replace(" ", "_").replace("/", "_"),
                 value=val,
                 unit=unit,
-                ts=ts_iso,
+                source_ts=ts_iso,
+                gateway_ts=gateway_ts_iso,
                 quality=quality,
                 source=Source(
                     proto="sparkplug-b",

@@ -26,7 +26,6 @@ from .decode.coap_senml import CoapSenmlDecoder
 from .explain import explain_reject, TAXONOMY
 from .digest import generate_digest, generate_html_digest
 from .sanitize import sanitize_file
-from .ingest.mqtt_sub import MqttTelemetrySubscriber, is_topic_allowed
 from .emit import TagEmitter, RejectEmitter
 
 __version__ = "0.2.0"
@@ -349,8 +348,9 @@ def main():
     replay_p = subparsers.add_parser("replay", help="Replay fixture files")
     replay_p.add_argument("dir", type=str, help="Directory containing fixture json files")
     replay_p.add_argument("--out", type=str, default=None, help="Output json path for summary stats")
-    replay_p.add_argument("--tags-out", type=str, default=None, help="Output path for valid Tag JSONL")
-    replay_p.add_argument("--rejects-out", type=str, default=None, help="Output path for Reject JSONL")
+    replay_p.add_argument("--tags-out", type=str, default=None, help="Output JSONL for accepted tags")
+    replay_p.add_argument("--rejects-out", type=str, default=None, help="Output JSONL for rejected messages")
+    replay_p.add_argument("--enforce", action="store_true", help="Fail pipeline (exit 1) if rejects > 0")
 
     # replay-jsonl
     jsonl_p = subparsers.add_parser("replay-jsonl", help="Replay JSONL plant capture dump")
@@ -358,16 +358,12 @@ def main():
     jsonl_p.add_argument("--out", type=str, default=None, help="Output json path for summary stats")
     jsonl_p.add_argument("--tags-out", type=str, default=None, help="Output path for valid Tag JSONL")
     jsonl_p.add_argument("--rejects-out", type=str, default=None, help="Output path for Reject JSONL")
+    jsonl_p.add_argument("--enforce", action="store_true", help="Fail pipeline (exit 1) if rejects > 0")
 
     # sanitize
     san_p = subparsers.add_parser("sanitize", help="Sanitize raw MQTT JSONL dump (pseudonymize identities)")
     san_p.add_argument("file", type=str, help="Raw input JSONL capture file")
     san_p.add_argument("--out", type=str, required=True, help="Sanitized output JSONL file path")
-
-    # subscribe
-    sub_p = subparsers.add_parser("subscribe", help="Live read-only MQTT subscription (stub)")
-    sub_p.add_argument("--broker", type=str, default="mqtt://127.0.0.1:1883", help="Broker URL")
-    sub_p.add_argument("--seconds", type=int, default=30, help="Listen duration in seconds")
 
     args = parser.parse_args()
     if args.subcommand == "version":
@@ -392,27 +388,25 @@ def main():
             content = generate_digest(Path(args.rejects), Path(args.eval), Path(args.out))
         print(f"Operator digest generated at {args.out}")
     elif args.subcommand == "replay":
-        run_replay(
+        stats = run_replay(
             Path(args.dir),
             Path(args.out) if args.out else None,
             Path(args.tags_out) if args.tags_out else None,
             Path(args.rejects_out) if args.rejects_out else None
         )
+        if args.enforce and stats.get("rejected", 0) > 0:
+            print("Enforce mode: Rejects found, exiting 1.", file=sys.stderr)
+            sys.exit(1)
     elif args.subcommand == "replay-jsonl":
-        run_replay_jsonl(
+        stats = run_replay_jsonl(
             Path(args.file),
             Path(args.out) if args.out else None,
             Path(args.tags_out) if args.tags_out else None,
             Path(args.rejects_out) if args.rejects_out else None
         )
-    elif args.subcommand == "subscribe":
-        print(f"Starting read-only subscriber on {args.broker} for {args.seconds}s...")
-        print("Subscribed topic filters:")
-        for top in ["spBv1.0/+/NBIRTH/#", "spBv1.0/+/NDATA/#", "spBv1.0/+/NDEATH/#", "opcua/json/data/#", "opcua/json/status/#", "opcua/json/metadata/#"]:
-            print(f"  • {top}")
-        print("\nCommand / action topic filter: ACTIVE (Zero write subscriptions)")
-        time.sleep(min(args.seconds, 1))
-        print(f"Completed {args.seconds}s read-only telemetry window. Zero write symbols.")
+        if args.enforce and stats.get("rejected", 0) > 0:
+            print("Enforce mode: Rejects found, exiting 1.", file=sys.stderr)
+            sys.exit(1)
     else:
         parser.print_help()
 

@@ -83,7 +83,7 @@ class TestSparkplugMutations(unittest.TestCase):
 
     def test_mutation_missing_timestamp_in_tag(self):
         """Mutation 5: Tag with missing timestamp must be dropped by TagGate."""
-        tag = Tag(device_id="d1", metric="m1", value=10.0, unit="A", ts="", quality="good", source=Source(proto="sparkplug-b"))
+        tag = Tag(device_id="d1", metric="m1", value=10.0, unit="A", source_ts="", gateway_ts="2026-08-31T00:00:00Z", quality="good", source=Source(proto="sparkplug-b"))
         res = TagGate.validate(tag)
         self.assertFalse(res.is_valid)
         self.assertEqual(res.reject_reason, "invalid_timestamp")

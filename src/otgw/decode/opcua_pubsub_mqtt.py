@@ -84,9 +84,19 @@ class OpcUaPubSubDecoder:
                 except Exception:
                     return False, "invalid_timestamp", []
 
+                gateway_ts_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
                 # DataSet status check
                 status_code = ds.get("StatusCode", 0)
-                ds_quality = "bad" if (isinstance(status_code, int) and (status_code & 0x80000000)) else "good"
+                if isinstance(status_code, int):
+                    if status_code & 0x80000000:
+                        ds_quality = "bad"
+                    elif status_code & 0x40000000:
+                        ds_quality = "uncertain"
+                    else:
+                        ds_quality = "good"
+                else:
+                    ds_quality = "good"
 
                 # Parse individual fields
                 if isinstance(payload_fields, dict):
@@ -103,8 +113,11 @@ class OpcUaPubSubDecoder:
                             raw_val = field_val.get("Value", field_val.get("value"))
                             if "StatusCode" in field_val:
                                 f_sc = field_val["StatusCode"]
-                                if isinstance(f_sc, int) and (f_sc & 0x80000000):
-                                    field_quality = "bad"
+                                if isinstance(f_sc, int):
+                                    if f_sc & 0x80000000:
+                                        field_quality = "bad"
+                                    elif f_sc & 0x40000000:
+                                        field_quality = "uncertain"
 
                         # Check metadata for unit
                         if field_name in field_meta_map:
@@ -122,7 +135,8 @@ class OpcUaPubSubDecoder:
                             metric=metric,
                             value=raw_val,
                             unit=unit,
-                            ts=ts_iso,
+                            source_ts=ts_iso,
+                            gateway_ts=gateway_ts_iso,
                             quality=field_quality,
                             source=Source(
                                 proto="opcua-pubsub-mqtt",

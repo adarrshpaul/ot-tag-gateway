@@ -11,7 +11,7 @@ class TestEmitter(unittest.TestCase):
             tmp_path = Path(f.name)
 
         emitter = TagEmitter(output_file=tmp_path)
-        tag = Tag(device_id="d1", metric="m1", value=10.5, unit="V", ts="2026-08-31T03:30:00Z", quality="good", source=Source(proto="sparkplug-b"))
+        tag = Tag(device_id="d1", metric="m1", value=10.5, unit="V", source_ts="2026-08-31T03:30:00Z", gateway_ts="2026-08-31T00:00:00Z", quality="good", source=Source(proto="sparkplug-b"))
         emitter.emit(tag)
         emitter.close()
 

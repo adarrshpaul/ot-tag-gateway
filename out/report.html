@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <title>Industrial Telemetry Rejection Digest</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    h1 { border-bottom: 2px solid #eaecef; padding-bottom: 10px; color: #111; }
+    h3 { color: #444; margin-top: 30px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #f8f9fa; font-weight: 600; }
+    tr:nth-child(even) { background-color: #fcfcfc; }
+    code { background-color: #f6f8fa; padding: 2px 4px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.9em; color: #c82829; }
+    .metrics { background: #f8f9fa; padding: 15px 20px; border-radius: 6px; border-left: 4px solid #0366d6; margin-top: 30px; }
+    .metrics ul { list-style: none; padding: 0; margin: 0; }
+    .metrics li { margin-bottom: 8px; }
+    .metrics strong { font-weight: 600; display: inline-block; width: 320px; }
+  </style>
+</head>
+<body>
+  <h1>Industrial Telemetry Rejection Digest</h1>
+  <p><strong>Shift Handover Summary</strong></p>
+  <table>
+    <thead>
+      <tr><th>Reason Code</th><th>Occurrences</th><th>Affected Devices / Sources</th><th>Operator Action Directive</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>ndata_before_birth</code></td><td>1</td><td><code>unknown</code></td><td>Sensor/radio reconnected without publishing a birth certificate. Do not forward this sample to historian until NBIRTH arrives.</td></tr>
+      <tr><td><code>dropped_action</code></td><td>1</td><td><code>unknown</code></td><td>Write/RPC topic dropped immediately. Gateway contains zero write symbols.</td></tr>
+      <tr><td><code>missing_metadata</code></td><td>1</td><td><code>FlowMeter21</code></td><td>Publisher omitted field metadata. Anonymous field mappings are rejected per Part 14 strict typing.</td></tr>
+      <tr><td><code>bad_quality</code></td><td>1</td><td><code>unknown-device</code></td><td>Field instrument flagged measurement as degraded or bad. Do not forward this sample to alarm services.</td></tr>
+      <tr><td><code>dropped_cmd</code></td><td>1</td><td><code>unknown</code></td><td>Write command dropped immediately. Gateway is compile-time read-only to prevent bidirectional control paths.</td></tr>
+    </tbody>
+  </table>
+  <div class='metrics'>
+    <h3>Final Telemetry Quality Metrics</h3>
+    <ul>
+<li><strong>Accepted & Emitted Tags (decoded_ok):</strong> <code>3</code></li>
+<li><strong>Dropped & Rejected Messages (rejected):</strong> <code>5</code></li>
+<li><strong>Fail-Closed Safety Policy:</strong> <code>Active (Zero Write Symbols)</code></li>
+    </ul>
+  </div>
+</body>
+</html>

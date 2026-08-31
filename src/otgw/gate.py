@@ -36,11 +36,11 @@ class TagGate:
             return GateResult(is_valid=False, tag=tag, reject_reason="unsupported_type", dropped=True)
 
         # Validate timestamp
-        if not tag.ts or not isinstance(tag.ts, str):
+        if not tag.source_ts or not isinstance(tag.source_ts, str):
             return GateResult(is_valid=False, tag=tag, reject_reason="invalid_timestamp", dropped=True)
 
         try:
-            clean_ts = tag.ts.replace("Z", "+00:00")
+            clean_ts = tag.source_ts.replace("Z", "+00:00")
             _ = datetime.fromisoformat(clean_ts)
         except Exception:
             return GateResult(is_valid=False, tag=tag, reject_reason="invalid_timestamp", dropped=True)
