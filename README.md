@@ -106,6 +106,18 @@ See [DESIGN-CONSTRAINTS.md](DESIGN-CONSTRAINTS.md).
 
 ---
 
+## 🔄 Use Case: The Pipeline Gate
+
+Nobody uninstalls their enterprise gateway. Instead, put this in front of your historian or data lake pipeline as a pre-flight check:
+
+```text
+MQTT dump → otgw replay-jsonl → fail the pipeline if rejects > N
+```
+
+You win when the historian is clean, and the enterprise vendor has to explain why they didn't drop the `ndata_before_birth` payload first.
+
+---
+
 ## ⚡ Quickstart
 
 ### 1. Install and run tests (65 tests: 64 pass, 1 skipped without live broker)
