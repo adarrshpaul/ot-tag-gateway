@@ -10,7 +10,7 @@
 | **`stale_status`** | 4 | `FlowMeter21`, `08_bad_quality_metric.json` | Publisher marked inactive or node death received. Discard samples until node reports operational. |
 | **`dropped_action`** | 1 | `07_action_topic.json` | Write/RPC topic dropped immediately. Gateway contains zero write symbols. |
 | **`ndata_before_birth`** | 4 | `03_ndata_before_birth.json`, `03_rejected_ndata_no_birth.json`, `05_dbirth_valid.json`, `06_ddata_unborn_dev.json` | Sensor/radio reconnected without publishing a birth certificate. Do not forward this sample to historian until NBIRTH arrives. |
-| **`dropped_cmd`** | 1 | `07_ncmd_drop.json` | Write command dropped immediately. Gateway is compile-time read-only per CISA OT non-intervention rules. |
+| **`dropped_cmd`** | 1 | `07_ncmd_drop.json` | Write command dropped immediately. Gateway is compile-time read-only to prevent bidirectional control paths. |
 
 ---
 ### 📊 Final Telemetry Quality Metrics

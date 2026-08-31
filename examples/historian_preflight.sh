@@ -27,7 +27,7 @@ DROPPED_CMD=$(python3 -c "import json; print(json.load(open('$OUT_EVAL'))['by_re
 DROPPED_ACTION=$(python3 -c "import json; print(json.load(open('$OUT_EVAL'))['by_reason'].get('dropped_action', 0))")
 
 if [ "$DROPPED_CMD" -gt 0 ] || [ "$DROPPED_ACTION" -gt 0 ]; then
-    echo "❌ PIPELINE HALTED: CISA Zero-Trust Violation."
+    echo "❌ PIPELINE HALTED: Command / Write Topic Detected."
     echo "   Detected $DROPPED_CMD Sparkplug Commands and $DROPPED_ACTION OPC UA Actions."
     echo "   Telemetry topics must NEVER contain write symbols."
     exit 1

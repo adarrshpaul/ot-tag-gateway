@@ -25,9 +25,9 @@ TAXONOMY: Dict[str, Dict[str, str]] = {
         "protocol": "all"
     },
     "dropped_cmd": {
-        "summary": "Command message (NCMD/DCMD) received on telemetry topic tree.",
-        "action": "Write command dropped immediately. Gateway is compile-time read-only per CISA OT non-intervention rules.",
-        "protocol": "sparkplug-b"
+        "summary": "NCMD / DCMD write payload detected on telemetry ingestion path.",
+        "action": "Write command dropped immediately. Gateway is compile-time read-only to prevent bidirectional control paths.",
+        "protocol": "Sparkplug B (Spec Part 3.4)"
     },
     "dropped_action": {
         "summary": "Action message (opcua/json/action/#) received on telemetry broker.",

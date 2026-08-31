@@ -1,12 +1,8 @@
 # OT Tag Gateway (`ot-tag-gateway`)
 
-```text
-Problem: wireless / 5G reconnect can publish Sparkplug data before NBIRTH.
-Plants store the last value. Alarms look live.
+> **Wireless reconnect can publish data before the node has a name. Historians keep the last mm/s. This drops that sample and says why. Compiler in front of SCL so a model cannot skip the type check.**
 
-This repo: replay MQTT dumps → Tag JSON or a named reject.
-14 accepted / 15 rejected on fixtures/.
-
+```bash
 git clone https://github.com/adarrshpaul/ot-tag-gateway
 cd ot-tag-gateway
 pip install -e .
