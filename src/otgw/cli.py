@@ -210,12 +210,18 @@ def run_replay(dir_path: Path, out_path: Path = None, tags_out: Path = None, rej
 
     return stats
 
+from .explain import explain_reject, TAXONOMY
+
 def main():
     parser = argparse.ArgumentParser(prog="otgw", description="OT Tag Gateway")
     subparsers = parser.add_subparsers(dest="subcommand")
 
     # version
     subparsers.add_parser("version", help="Print version")
+
+    # explain
+    explain_p = subparsers.add_parser("explain", help="Explain an industrial rejection code")
+    explain_p.add_argument("reason", type=str, help="Rejection reason code (e.g. ndata_before_birth, dropped_action)")
 
     # replay
     replay_p = subparsers.add_parser("replay", help="Replay fixture files")
@@ -227,6 +233,16 @@ def main():
     args = parser.parse_args()
     if args.subcommand == "version":
         print(f"otgw version {__version__}")
+    elif args.subcommand == "explain":
+        try:
+            info = explain_reject(args.reason)
+            print(f"Reason:   {args.reason}")
+            print(f"Summary:  {info['summary']}")
+            print(f"Action:   {info['action']}")
+            print(f"Protocol: {info['protocol']}")
+        except KeyError as e:
+            print(f"Error: {e}", file=sys.stderr)
+            sys.exit(1)
     elif args.subcommand == "replay":
         run_replay(
             Path(args.dir),
