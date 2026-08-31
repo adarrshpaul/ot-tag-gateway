@@ -10,9 +10,7 @@ otgw replay fixtures/ --out eval/last_run.json
 ./scripts/demo.sh
 ```
 
-[![Protocols](https://img.shields.io/badge/Protocols-Sparkplug%20B%20%7C%20OPC%20UA%20PubSub%20JSON%20%7C%20CoAP-blue.svg)](#)
-[![Validation](https://img.shields.io/badge/Gate-Fail--Closed%20Quality%20Gate-green.svg)](#)
-[![Tests](https://img.shields.io/badge/Tests-59%20(58%20pass%20·%201%20skip)-brightgreen.svg)](#)
+[![CI](https://github.com/adarrshpaul/ot-tag-gateway/actions/workflows/gateway_ci.yml/badge.svg)](https://github.com/adarrshpaul/ot-tag-gateway/actions/workflows/gateway_ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 
 ---
