@@ -1,0 +1,12 @@
+{
+  "topic": "opcua/json/data/UnregisteredFlow99",
+  "payload": {
+    "PublisherId": "UnregisteredFlow99",
+    "Messages": [
+      {
+        "SourceTimestamp": "2026-08-31T03:30:00Z",
+        "Payload": { "Flow": 10.0 }
+      }
+    ]
+  }
+}

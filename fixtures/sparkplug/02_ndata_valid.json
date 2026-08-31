@@ -1,0 +1,10 @@
+{
+  "topic": "spBv1.0/FactoryA/NDATA/Edge01",
+  "payload": {
+    "timestamp": 1788147010000,
+    "seq": 1,
+    "metrics": [
+      { "name": "Vibration_RMS", "value": 3.12, "datatype": "Float" }
+    ]
+  }
+}

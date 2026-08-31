@@ -1,0 +1,15 @@
+{
+  "device_id": "sitrans-ms200-pump04",
+  "gateway": "sitrans-cc220-edge01",
+  "radio": "BLE / Private 5G Router",
+  "payload": {
+    "timestamp": 1788147000000,
+    "metrics": [
+      { "name": "Vibration_X_RMS", "value": 1.45, "datatype": "Float", "properties": { "engUnit": "mm/s" } },
+      { "name": "Vibration_Y_RMS", "value": 1.82, "datatype": "Float", "properties": { "engUnit": "mm/s" } },
+      { "name": "Vibration_Z_RMS", "value": 2.10, "datatype": "Float", "properties": { "engUnit": "mm/s" } },
+      { "name": "Surface_Temperature", "value": 64.2, "datatype": "Float", "properties": { "engUnit": "degC" } },
+      { "name": "Battery_State_Pct", "value": 92.0, "datatype": "Float", "properties": { "engUnit": "%" } }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "topic": "opcua/json/data/FlowMeter21",
+  "payload": {
+    "PublisherId": "FlowMeter21",
+    "Messages": [
+      {
+        "SourceTimestamp": "2026-08-31T03:30:00Z",
+        "StatusCode": 2147483648,
+        "Payload": { "MassFlow": 0.0 }
+      }
+    ]
+  }
+}

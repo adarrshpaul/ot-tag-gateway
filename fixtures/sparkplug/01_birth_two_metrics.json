@@ -1,0 +1,12 @@
+{
+  "topic": "spBv1.0/FactoryA/NBIRTH/Edge01",
+  "payload": {
+    "timestamp": 1788147000000,
+    "bdSeq": 1,
+    "seq": 0,
+    "metrics": [
+      { "name": "Vibration_RMS", "value": 2.84, "datatype": "Float", "properties": { "engUnit": "mm/s" } },
+      { "name": "Motor_Current", "value": 14.2, "datatype": "Float", "properties": { "engUnit": "A" } }
+    ]
+  }
+}

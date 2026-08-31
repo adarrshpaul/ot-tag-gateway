@@ -1,0 +1,7 @@
+{
+  "topic": "opcua/json/status/FlowMeter21",
+  "payload": {
+    "PublisherId": "FlowMeter21",
+    "Status": "Shutdown"
+  }
+}

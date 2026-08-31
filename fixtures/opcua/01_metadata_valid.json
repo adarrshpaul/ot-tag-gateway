@@ -1,0 +1,12 @@
+{
+  "topic": "opcua/json/metadata/FlowMeter21",
+  "payload": {
+    "PublisherId": "FlowMeter21",
+    "DataSetMetaData": {
+      "Fields": [
+        { "Name": "MassFlow", "EngineeringUnit": "kg/s", "DataType": "Float" },
+        { "Name": "Temperature", "EngineeringUnit": "degC", "DataType": "Float" }
+      ]
+    }
+  }
+}

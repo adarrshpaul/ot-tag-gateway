@@ -1,0 +1,8 @@
+{
+  "topic": "spBv1.0/FactoryA/NCMD/Edge01",
+  "payload": {
+    "metrics": [
+      { "name": "Reboot", "value": true }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "topic": "opcua/json/data/FlowMeter21",
+  "payload": {
+    "PublisherId": "FlowMeter21",
+    "Messages": [
+      {
+        "Payload": { "MassFlow": 12.5 }
+      }
+    ]
+  }
+}

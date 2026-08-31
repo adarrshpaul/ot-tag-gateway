@@ -1,0 +1,4 @@
+[
+  { "bn": "temp-sensor-01/", "bt": 1788147000, "bu": "Cel", "n": "temperature", "v": 24.5 },
+  { "n": "humidity", "u": "%RH", "v": 58.2 }
+]

@@ -1,0 +1,15 @@
+{"proto": "coap-senml", "file": "04_bad_missing_time.json", "reason": "missing_timestamp", "payload": [{"bn": "bad-sensor-99/", "n": "temp", "v": 99.0}]}
+{"proto": "coap-senml", "file": "05_bad_empty_array.json", "reason": "empty_senml_array", "payload": []}
+{"proto": "opcua-pubsub-mqtt", "file": "03_data_before_metadata.json", "reason": "missing_metadata", "payload": {"PublisherId": "UnregisteredFlow99", "Messages": [{"SourceTimestamp": "2026-08-31T03:30:00Z", "Payload": {"Flow": 10.0}}]}}
+{"proto": "opcua-pubsub-mqtt", "file": "05_data_after_shutdown.json", "reason": "stale_status", "payload": {"PublisherId": "FlowMeter21", "Messages": [{"SourceTimestamp": "2026-08-31T03:31:00Z", "Payload": {"MassFlow": 12.5}}]}}
+{"proto": "opcua-pubsub-mqtt", "file": "06_missing_timestamp.json", "reason": "stale_status", "payload": {"PublisherId": "FlowMeter21", "Messages": [{"Payload": {"MassFlow": 12.5}}]}}
+{"proto": "opcua-pubsub-mqtt", "file": "07_action_topic.json", "reason": "dropped_action", "payload": {"Action": "ResetTotalizer"}}
+{"proto": "opcua-pubsub-mqtt", "file": "08_bad_status_code.json", "reason": "stale_status", "payload": {"PublisherId": "FlowMeter21", "Messages": [{"SourceTimestamp": "2026-08-31T03:30:00Z", "StatusCode": 2147483648, "Payload": {"MassFlow": 0.0}}]}}
+{"proto": "opcua-pubsub-mqtt", "file": "bad_quality_sensor.json", "reason": "missing_metadata", "payload": {"node_id": "ns=2;s=FT21.MassFlow", "value": 0.0, "status_code": 2147483648, "source_timestamp": "2026-08-31T03:30:00Z", "unit": "kg/s"}}
+{"proto": "opcua-pubsub-mqtt", "file": "good_flow_meter.json", "reason": "missing_metadata", "payload": {"node_id": "ns=2;s=FT21.MassFlow", "value": 12.4, "status_code": 0, "source_timestamp": "2026-08-31T03:30:00Z", "unit": "kg/s"}}
+{"proto": "sparkplug-b", "file": "03_ndata_before_birth.json", "reason": "ndata_before_birth", "payload": {"timestamp": 1788147010000, "seq": 1, "metrics": [{"name": "Pressure", "value": 101.3}]}}
+{"proto": "sparkplug-b", "file": "03_rejected_ndata_no_birth.json", "reason": "ndata_before_birth", "payload": {"timestamp": 1788147010000, "seq": 1, "metrics": [{"name": "Pressure", "value": 101.3}]}}
+{"proto": "sparkplug-b", "file": "05_dbirth_valid.json", "reason": "ndata_before_birth", "payload": {"timestamp": 1788147000000, "metrics": [{"name": "Bearing_Temp", "value": 68.5, "datatype": "Float", "properties": {"engUnit": "degC"}}]}}
+{"proto": "sparkplug-b", "file": "06_ddata_unborn_dev.json", "reason": "ndata_before_birth", "payload": {"timestamp": 1788147010000, "metrics": [{"name": "Bearing_Temp", "value": 75.0}]}}
+{"proto": "sparkplug-b", "file": "07_ncmd_drop.json", "reason": "dropped_cmd", "payload": {"metrics": [{"name": "Reboot", "value": true}]}}
+{"proto": "sparkplug-b", "file": "08_bad_quality_metric.json", "reason": "stale_status", "payload": {"timestamp": 1788147010000, "metrics": [{"name": "Vibration_RMS", "value": 0.0, "is_stale": true}]}}

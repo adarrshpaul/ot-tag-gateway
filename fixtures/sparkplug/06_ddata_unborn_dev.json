@@ -1,0 +1,9 @@
+{
+  "topic": "spBv1.0/FactoryA/DDATA/Edge01/UnbornPump99",
+  "payload": {
+    "timestamp": 1788147010000,
+    "metrics": [
+      { "name": "Bearing_Temp", "value": 75.0 }
+    ]
+  }
+}

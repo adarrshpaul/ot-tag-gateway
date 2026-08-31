@@ -1,0 +1,15 @@
+{
+  "topic": "opcua/json/data/FlowMeter21",
+  "payload": {
+    "PublisherId": "FlowMeter21",
+    "Messages": [
+      {
+        "SourceTimestamp": "2026-08-31T03:30:00Z",
+        "Payload": {
+          "MassFlow": 12.4,
+          "Temperature": 24.5
+        }
+      }
+    ]
+  }
+}

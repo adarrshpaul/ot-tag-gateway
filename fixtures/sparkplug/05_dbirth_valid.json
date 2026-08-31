@@ -1,0 +1,9 @@
+{
+  "topic": "spBv1.0/FactoryA/DBIRTH/Edge01/Pump01",
+  "payload": {
+    "timestamp": 1788147000000,
+    "metrics": [
+      { "name": "Bearing_Temp", "value": 68.5, "datatype": "Float", "properties": { "engUnit": "degC" } }
+    ]
+  }
+}

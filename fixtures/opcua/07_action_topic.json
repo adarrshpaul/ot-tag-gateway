@@ -1,0 +1,6 @@
+{
+  "topic": "opcua/json/action/FlowMeter21",
+  "payload": {
+    "Action": "ResetTotalizer"
+  }
+}
