@@ -64,8 +64,29 @@ CoAP SenML ───────────┘                                 
 
 ---
 
-## 📋 Canonical Tag
+## 📜 The Ingestion Contract (`otgw-plant-jsonl-v1`)
 
+To fill the gap between the broker and the historian, we freeze the ingestion format. If your broker, Neuron, or Python script can emit this one-line JSON format, you can use the gate.
+
+```json
+{"topic": "spBv1.0/...", "payload": {"timestamp": 123, "metrics": []}, "ts": "2026-08-31T03:30:00Z"}
+```
+
+**The 8 Frozen Reason Codes (Reject Taxonomy):**
+1. `ndata_before_birth` (Sparkplug data without active session)
+2. `bad_quality` (OPC UA bad status bit or Sparkplug stale)
+3. `dropped_cmd` (Hard fail: `NCMD`/`DCMD` detected)
+4. `dropped_action` (Hard fail: `opcua/json/action/` detected)
+5. `missing_metadata` (OPC UA data before DataSetMetaData)
+6. `stale_status` (Publisher sent offline/shutdown status)
+7. `invalid_timestamp` (Non-ISO-8601 or missing)
+8. `missing_device_id` (Unmappable payload)
+
+---
+
+## 📋 Canonical Tag Output
+
+Tags that pass the gate are emitted as clean, historian-ready JSONL:
 ```json
 {
   "device_id": "flow-21",
@@ -76,8 +97,7 @@ CoAP SenML ───────────┘                                 
   "quality": "good",
   "source": {
     "proto": "opcua-pubsub-mqtt",
-    "topic": "opcua/json/data/FlowMeter21",
-    "publisher_id": "FlowMeter21"
+    "topic": "opcua/json/data/FlowMeter21"
   }
 }
 ```

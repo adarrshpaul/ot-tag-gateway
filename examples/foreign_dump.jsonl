@@ -1,0 +1,8 @@
+{"topic":"spBv1.0/RemoteWell/NBIRTH/PumpStation1","payload":{"timestamp":1788147000100,"metrics":[{"name":"Node_Status","datatype":"String","value":"Online"}]},"ts":"2026-08-31T14:01:22+0000"}
+{"topic":"spBv1.0/RemoteWell/NDATA/PumpStation1","payload":{"timestamp":1788147010500,"metrics":[{"name":"Pressure_PSI","datatype":"Float","value":104.2}]},"ts":"2026-08-31T14:01:32+0000"}
+{"topic":"spBv1.0/RemoteWell/NDATA/PumpStation1","payload":{"timestamp":1788147020000,"metrics":[{"name":"Pressure_PSI","datatype":"Float","value":103.8}]},"ts":"2026-08-31T14:01:42+0000"}
+{"topic":"spBv1.0/RemoteWell/NDEATH/PumpStation1","payload":{"timestamp":1788147025000,"metrics":[]},"ts":"2026-08-31T14:01:47+0000"}
+{"topic":"spBv1.0/RemoteWell/NDATA/PumpStation1","payload":{"timestamp":1788147030500,"metrics":[{"name":"Pressure_PSI","datatype":"Float","value":102.1}]},"ts":"2026-08-31T14:01:52+0000"}
+{"topic":"spBv1.0/RemoteWell/NDATA/PumpStation1","payload":{"timestamp":1788147040500,"metrics":[{"name":"Pressure_PSI","datatype":"Float","value":104.5}]},"ts":"2026-08-31T14:02:02+0000"}
+{"topic":"spBv1.0/RemoteWell/NBIRTH/PumpStation1","payload":{"timestamp":1788147045100,"metrics":[{"name":"Node_Status","datatype":"String","value":"Online"}]},"ts":"2026-08-31T14:02:07+0000"}
+{"topic":"spBv1.0/RemoteWell/NDATA/PumpStation1","payload":{"timestamp":1788147050500,"metrics":[{"name":"Pressure_PSI","datatype":"Float","value":105.1}]},"ts":"2026-08-31T14:02:12+0000"}
