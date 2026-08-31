@@ -99,10 +99,10 @@ CoAP SenML ───────────┘                                 
 
 ---
 
-## 🔒 Constraints
+## 🔒 Constraints & Ecosystem Fit
 
-See [DESIGN-CONSTRAINTS.md](DESIGN-CONSTRAINTS.md).
-**This process decodes and validates tags. It does not write to a PLC.**
+See [DESIGN-CONSTRAINTS.md](DESIGN-CONSTRAINTS.md) and [docs/ECOSYSTEM-FIT.md](docs/ECOSYSTEM-FIT.md).
+**This process decodes and validates tags. It does not write to a PLC, and it does not write fieldbus drivers. We sit after EMQ Neuron / PLC4X, and before ThingsBoard / the historian.**
 
 ---
 
