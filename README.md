@@ -1,25 +1,27 @@
 # OT Tag Gateway (`ot-tag-gateway`)
 
-> **Deterministic Multi-Protocol OT Telemetry Gateway.**  
-> *Decodes OPC UA TCP, MQTT Sparkplug B, and CoAP SenML into a single canonical tag model; drops anything that fails schema, timestamps, or session state.*
+> **Problem:** After a wireless reconnect, Sparkplug `NDATA` can show up with no `NBIRTH`. Historians store the last kg/s as live. Alarms lie.  
+> **What this does:** Replay the dump. Keep a tag only if identity, time, and quality check out. Print why the rest died.  
+> **Proof:** `14` accepted / `15` rejected on frozen fixtures. `ndata_before_birth` is a first-class reason.  
+> **Try:** `git clone https://github.com/adarrshpaul/ot-tag-gateway && cd ot-tag-gateway && PYTHONPATH=. python3 -m unittest discover -s tests -p "test_*.py" && ./scripts/demo.sh`
 
 [![Protocols](https://img.shields.io/badge/Protocols-OPC%20UA%20%7C%20Sparkplug%20B%20%7C%20CoAP-blue.svg)](#)
-[![Validation](https://img.shields.io/badge/Gate-Deterministic%20Quality%20Gate-green.svg)](#)
-[![Tests](https://img.shields.io/badge/Tests-12%2F12%20Passing-brightgreen.svg)](#)
+[![Validation](https://img.shields.io/badge/Gate-Fail--Closed%20Quality%20Gate-green.svg)](#)
+[![Tests](https://img.shields.io/badge/Tests-46%20Passing-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 
 ---
 
-## 🎯 The Problem
+## 🎯 The Industrial Gap
 
-Industrial plant sensors and transmitters speak fragmented, incompatible wire protocols:
-* A flow meter speaks **OPC UA TCP**.
+In plant telemetry, sensor hops and radio reconnects cause corrupted time-series data:
+* A flow meter speaks **OPC UA TCP / PubSub JSON**.
 * A vibration transmitter speaks **MQTT Sparkplug B**.
-* A battery-powered ambient sensor speaks **CoAP / SenML** (RFC 8428).
+* A wireless sensor speaks **CoAP / SenML** (RFC 8428).
 
-Downstream alarm, time-series, and digital twin services need **one clean, validated JSON tag schema**. When glue scripts (e.g. Node-RED) attempt ad-hoc parsing, implicit type errors, missing timestamps, and unbirthed MQTT messages cause corrupted alarms.
+When glue scripts attempt ad-hoc normalization, un-birthed MQTT messages, stale status codes, and implicit type coercions cause ghost alarms in downstream SCADA and cloud historians.
 
-**Our Approach**: A 100% deterministic gateway with **zero LLMs in the decode path**. Protocol decoders parse the wire; the schema gate rejects bad quality bits, malformed timestamps, and out-of-order Sparkplug sessions.
+**Our Approach**: A 100% deterministic normalizer with **zero LLMs and zero writes to the controller**. Protocol decoders parse the wire; the schema gate rejects bad quality bits, malformed timestamps, and out-of-order Sparkplug sessions.
 
 ---
 
