@@ -17,9 +17,11 @@ otgw replay fixtures/ --out eval/last_run.json
 
 ## 🎯 The Pain
 
-After a wireless reconnect (BLE / Private 5G / sleepy node hop), MQTT can
-look alive when the device has not identified itself. We drop that sample
-and say why.
+After a wireless reconnect (BLE / Private 5G / sleepy node hop), a stateless translation gateway often drops its MQTT session without firing a Last Will `NDEATH`. It then resumes sending `NDATA` before a new `NBIRTH`. We catch the sequence mismatch, force the node `OFFLINE`, and drop the sample so historians don't ingest ghosts.
+
+**The Spec & The Gap:**
+* **Eclipse Sparkplug Spec (Part 3.4):** Explicitly lists receiving `NDATA`/`DDATA` before `NBIRTH` as a named anomalous condition a compliant Host Application must handle.
+* **The Reality:** Eclipse's own `IOTechSystems/sparkplug-historian-examples` admits in its documentation: *"The Data Historian Service does NOT validate the order of messages arriving from Edge Nodes."*
 
 Typical cases on a Siemens SITRANS MS200 or similar wireless vibration node:
 

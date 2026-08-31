@@ -86,10 +86,21 @@ class SparkplugDecoder:
                 return False, "ndata_before_birth", []
             if self.nodes[node_key]["state"] == "OFFLINE":
                 return False, "stale_status", []
+            if seq is not None and self.nodes[node_key].get("last_seq") is not None:
+                expected_seq = (self.nodes[node_key]["last_seq"] + 1) % 256
+                if seq != expected_seq:
+                    self.nodes[node_key]["state"] = "OFFLINE"
+                    return False, "ndata_before_birth", []
 
         elif msg_type == "DDATA":
             if dev_key not in self.devices or self.devices[dev_key]["state"] != "ONLINE":
                 return False, "ndata_before_birth", []
+            if seq is not None and self.nodes[node_key].get("last_seq") is not None:
+                expected_seq = (self.nodes[node_key]["last_seq"] + 1) % 256
+                if seq != expected_seq:
+                    self.nodes[node_key]["state"] = "OFFLINE"
+                    self.devices[dev_key]["state"] = "OFFLINE"
+                    return False, "ndata_before_birth", []
 
         # 3. Decode metrics to Tag objects
         target_dev_id = (device or edge).lower().replace("_", "-")
@@ -134,5 +145,8 @@ class SparkplugDecoder:
                 seq=seq
             )
             tags.append(tag)
+
+        if seq is not None and node_key in self.nodes:
+            self.nodes[node_key]["last_seq"] = seq
 
         return True, None, tags
