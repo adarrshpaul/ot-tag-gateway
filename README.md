@@ -136,7 +136,7 @@ You win when the historian is clean, and the enterprise vendor has to explain wh
 
 ## ⚡ Quickstart
 
-### 1. Install and run tests (59 tests: 58 pass, 1 skipped without live broker)
+### 1. Install and run tests
 ```bash
 git clone https://github.com/adarrshpaul/ot-tag-gateway.git
 cd ot-tag-gateway
