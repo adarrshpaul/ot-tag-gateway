@@ -24,7 +24,7 @@ jobs:
     - name: Install
       run: pip install -e .
 
-    - name: Run test suite (65 tests, 1 skipped without live broker)
+    - name: Run test suite
       run: PYTHONPATH=src python -m unittest discover -s tests -p "test_*.py"
 
     - name: Replay fixtures and verify eval output
